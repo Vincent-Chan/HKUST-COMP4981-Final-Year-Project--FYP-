@@ -13,3 +13,9 @@ Second-reader: [Professor Mo LI](https://cse.hkust.edu.hk/~lim/)
 Communication Tutor of our project: [Miss Noor Liza](https://cse.hkust.edu.hk/ct/tutors/noor.html)
 
 Project Overall Grade: A+
+
+Team members:
+* CHAN Chun Hin (Vincent) (me)
+* FUNG Hei Yuen (Darren)
+* HE Ka Sing (Starry)
+* LUI Ka Kit (Jacky)
