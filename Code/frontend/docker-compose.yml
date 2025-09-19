@@ -1,0 +1,26 @@
+services:
+  student-view:
+    container_name: student-view
+    build:
+      context: .
+      dockerfile: ./apps/student-view/Dockerfile
+    restart: always
+    ports:
+      - 3000:3000
+    networks:
+      - app_network
+  instructor-view:
+    container_name: instructor-view
+    build:
+      context: .
+      dockerfile: ./apps/instructor-view/Dockerfile
+    restart: always
+    ports:
+      - 3001:3001
+    networks:
+      - app_network
+
+# Define a network, which allows containers to communicate
+# with each other, by using their container name as a hostname
+networks:
+  app_network:

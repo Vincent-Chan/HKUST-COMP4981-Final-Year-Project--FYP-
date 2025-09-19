@@ -1,0 +1,24 @@
+{
+  "name": "turborepo-shadcn-ui",
+  "private": true,
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@10.7.1",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@types/node": "^22.14.0"
+  }
+}

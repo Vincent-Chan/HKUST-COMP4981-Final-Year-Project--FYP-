@@ -1,0 +1,113 @@
+## Settings - See docs/model/Config.md
+_settings:
+  lang: cpp/g++:8
+  use_template: FILENAMES
+  template:
+    - consecutiveRNG.cpp
+    - dictionaryImplementation.h
+    - randomTextGenerator.cpp
+  use_skeleton: true
+  use_provided: true
+  stage_wait_duration_secs: 10
+  cpus: 2
+  mem_gb: 2
+  early_return_on_throw: true
+
+## Pipeline stages - See files under docs/pipeline
+
+fileStructureValidation:
+  ignore_in_submission: [ ]
+
+diffWithSkeleton:
+  exclude_from_provided: true
+
+compile:
+  input: [ "*.cpp" ]
+  output: a.out
+
+stdioTest:
+  testCases:
+    - file: a.out
+      id: 1
+      args: [ 1 ]
+      stdin: ~
+      expected: |-
+        ================= Test 1 =================
+        GOOD.
+      visibility: ALWAYS_VISIBLE
+      score: 5
+      valgrind:
+        enabled: false
+    - file: a.out
+      id: 2
+      args: [ 2 ]
+      expected: |-
+        ================= Test 2 =================
+        0
+      visibility: ALWAYS_VISIBLE
+      score: 5
+      valgrind:
+        visibility: INHERIT
+    - file: a.out
+      id: 3
+      args: [ 3 ]
+      expected: |-
+        ================= Test 3 =================
+        10
+        90
+      visibility: VISIBLE_AFTER_GRADING
+      score: 5
+    - file: a.out
+      id: 4
+      args: [ 4 ]
+      expected: |-
+        ================= Test 4 =================
+        m[x][x]=0
+        m[x][y]=1
+        m[x][z]=2
+        m[y][x]=23
+        m[y][y]=24
+        m[y][z]=25
+        m[z][x]=46
+        m[z][y]=47
+        m[z][z]=48
+        m[x][x]=0
+        m[x][y]=1
+        m[x][z]=2
+        m[y][x]=23
+        m[y][y]=24
+        m[y][z]=25
+        m[z][x]=46
+        m[z][y]=47
+        m[z][z]=48
+        Printing m:
+        {
+            ("x",{ ("x",0),("y",1),("z",2) }),
+            ("y",{ ("x",23),("y",24),("z",25) }),
+            ("z",{ ("x",46),("y",47),("z",48) })
+         }
+      visibility: VISIBLE_AFTER_GRADING
+      score: 5
+    - file: a.out
+      id: 5
+      args: [ 5 ]
+      expected: |-
+        ================= Test 5 =================
+        Original from original.txt:
+        Word1 Word2 Word3 Word4 Word5 Word6 Word7 WordA WordX WordB WordX WordA
+      visibility: VISIBLE_AFTER_GRADING
+      score: 5
+  diff_ignore_flags: [ TRAILING_WHITESPACE ]
+
+valgrind:
+  args:
+    - --error-limit=no
+    - --leak-check=full
+    - --show-reachable=yes
+    - --num-callers=20
+    - --track-origins=yes
+    - --read-inline-info=yes
+  visibility: ALWAYS_HIDDEN
+
+score:
+  normalizedTo: 100.0

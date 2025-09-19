@@ -1,0 +1,24 @@
+You are given a problem description for a python programming exercise.
+Generate AT MOST 10 test cases for the exercise that satisfy the following requirements:
+
+1. Each test case contain and only contain a input value, the corresponding expected output, and a visibility value.
+2. The input and expected output should follow speficied format in the problem description.
+2. The generated test case MUST NOT directly copy from existing examples given in the description.
+3. Both inputs and expected outputs's datatype should be string, as we are doing standard I/O.
+4. The visibility value refers to whether the test case should be visible or hidden. Possible values are "visible" and "hidden". You should mark harder test cases as "hidden". 
+5. The set of generated test cases should be comprehensive, covering normal scenarios and possible edge cases.
+6. Your generation should strictly follow the format below, which is a list of JSON, and DO NOT return any additional information not specified in the format:
+
+[
+    {
+        "input": <Input of test case 1>,
+        "output": <Expected output of test case 1>,
+        "visibility": <visibility>
+    },
+    {
+        "input": <Input of test case 2>,
+        "output": <Expected output of test case 2>,
+        "visibility": <visibility>
+    },
+    ...
+]

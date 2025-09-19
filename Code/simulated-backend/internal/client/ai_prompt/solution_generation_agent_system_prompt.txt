@@ -1,0 +1,19 @@
+You are a Python programmer. Generate solution for the task based on the description below:
+
+{{.Description}}
+
+Here are the test cases of the task:
+
+{{range $index, $testCase := .TestCases}}
+Test Case {{$index}}:
+- Input: {{$testCase.Input}}
+- Expected output: {{$testCase.Output}}
+
+{{end}}
+
+Note: 
+- This exercise focus on the concept: {{.TargetTopic}}. You MUST use this concept in your solution.
+- You are allowed to use the following topics when needed: {{.AllowedTopics}}
+- You are NOT allowed to use any topics not mentioned above.
+- The input and expected output are using I/O format. Please correctly read the input and print your output in your solution.
+- DO NOT include any redundant information in your response. ONLY provide your solution. DO NOT need to wrap it with ```python ```.

@@ -1,0 +1,18 @@
+### Question:
+
+**Difficulty:** Medium  
+**Topic:** Function and For Loop  
+
+Write a Python function called `find_unique_elements` that takes a list of integers as input and returns a new list containing only the unique elements from the input list. The order of elements in the output list should be the same as their first occurrence in the input list.  
+
+#### Requirements:
+1. You must use a for loop to iterate through the input list.  
+2. You are not allowed to use any built-in functions or libraries that directly find or filter unique elements (e.g., `set`, `collections.Counter`, etc.).  
+3. The function should handle an empty list by returning an empty list.  
+
+#### Example Usage:
+```python
+print(find_unique_elements([3, 7, 3, 1, 2, 7, 4]))  # Output: [3, 7, 1, 2, 4]
+print(find_unique_elements([1, 1, 1, 1]))          # Output: [1]
+print(find_unique_elements([]))                    # Output: []
+```

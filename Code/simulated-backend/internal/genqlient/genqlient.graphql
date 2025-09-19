@@ -1,0 +1,730 @@
+query GetSolveStatus{
+	solve_status {
+		status
+	}
+}
+
+query GetLanguage($name: String) {
+	language(where: {name: {_eq: $name}}) {
+		name
+		id
+	}
+}
+
+query UserVerification($userId: Int) {
+  user(where: {id: {_eq: $userId}}) {
+    name
+  }
+}
+
+query CourseVerification($courseId: Int) {
+  course(where: {id: {_eq: $courseId}}) {
+    name
+  }
+}
+
+query ExerciseVerification($exerciseId: Int) {
+  exercise(where: {id: {_eq: $exerciseId}}) {
+    name
+    status
+  }
+}
+
+query SubmissionVerification($submissionId: Int) {
+  submission(where: {id: {_eq: $submissionId}}) {
+    id
+  }
+}
+
+query UserAuthentication($userId: Int, $courseId: Int) {
+  role(where: {user_course_relations: {user_id: {_eq: $userId}, course_id: {_eq: $courseId}}}) {
+    role
+  }
+}
+
+query CourseExerciseVerification($courseId: Int, $exerciseId: Int) {
+  course(where: {id: {_eq: $courseId}, weeks: {topics: {exercise_topic_relations: {exercise_id: {_eq: $exerciseId}}}}}) {
+    name
+  }
+}
+
+query ExerciseSubmissionVerification($exerciseId: Int, $submissionId: Int) {
+  exercise(where: {submissions: {id: {_eq: $submissionId}}, id: {_eq: $exerciseId}}) {
+    submissions {
+      id
+    }
+  }
+}
+
+
+query TopicVerification($courseId: Int) {
+  course(where: {id: {_eq: $courseId}}) {
+    weeks {
+      topics {
+        id
+      }
+    }
+  }
+}
+
+
+query GetStudentCourseList($userId: Int, $semester: Int) {
+  courses: course(where: {user_course_relations: {role: {_eq: "student"}, user_id: {_eq: $userId}}, semester: {_eq: $semester}}, order_by: {course_code: asc}) {
+    id
+    course_code
+    name
+  }
+}
+
+query GetStudentWeeklySchedule($courseId: Int) {
+  summary: course(where: {id: {_eq: $courseId}}) {
+    id
+    course_code
+    name
+  }
+  schedules: week(where: {course_id: {_eq: $courseId}}, order_by: {week_no: asc}) {
+    week_no
+    topics(order_by: {order: asc}) {
+      id
+      name
+    }
+  }
+}
+
+query GetUserBasicInfo($userId: Int, $semester: Int, $role: String) {
+  courses: course(where: {user_course_relations: {user_id: {_eq: $userId}, role: {_eq: $role}}, semester: {_eq: $semester}}, order_by: {course_code: asc}) {
+    id
+    course_code
+    name
+  }
+  user(where: {id: {_eq: $userId}}) {
+    email
+    name
+  }
+}
+
+
+query GetStudentStatisticsTotalSolve($userId: Int, $semester: Int) {
+  user(where: {id: {_eq: $userId}}) {
+    user_exercise_relations_aggregate(where: {exercise: {status: {_eq: "published"}, exercise_topic_relations: {topic: {week: {course: {semester: {_eq: $semester}}}}}}, status: {_eq: "solved"}}) {
+      aggregate {
+        count
+      }
+    }
+  }
+}
+
+query GetStudentStatisticsTodaySolve($userId: Int, $semester: Int, $todayBeginTime: timestamptz, $todayEndTime: timestamptz) {
+  user(where: {id: {_eq: $userId}}) {
+    user_exercise_relations_aggregate(where: {exercise: {status: {_eq: "published"}, exercise_topic_relations: {topic: {week: {course: {semester: {_eq: $semester}}}}}}, updated_at: {_gte: $todayBeginTime, _lt: $todayEndTime}, status: {_eq: "solved"}}) {
+      aggregate {
+        count
+      }
+    }
+  }
+}
+
+query GetStudentExerciseDetail($userId: Int, $courseId: Int, $exerciseId: Int, $semester: Int) {
+  user(where: {id: {_eq: $userId}}) {
+    email
+    user_course_relations(where: {course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}}}) {
+      course {
+        language {
+          name
+        }
+        course_code
+        weeks(where: {topics: {exercise_topic_relations: {exercise_id: {_eq: $exerciseId}}}}) {
+          topics(where: {exercise_topic_relations: {exercise_id: {_eq: $exerciseId}}}) {
+            exercise_topic_relations(where: {exercise_id: {_eq: $exerciseId}}) {
+              topic {
+                name
+              }
+              exercise {
+                exercise_id: id
+                have_report_issues: issues(where: {exercise_id: {_eq: $exerciseId}, user_id: {_eq: $userId}}) {
+                  id
+                }
+                issues_aggregate {
+                  aggregate {
+                    count
+                  }
+                }
+                exercise_name: name
+                exercise_number: question_no
+                difficulty
+                exercise_updated_at: updated_at
+                user_submissions: submissions(order_by: {updated_at: desc}, where: {user_id: {_eq: $userId}, exercise_id: {_eq: $exerciseId}}) {
+                  submission_id: id
+                  submission_time: updated_at
+                  submission_status: status
+                }
+                user_exercise_relations(where: {user_id: {_eq: $userId}}){
+                  solve_status{
+                    status
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+query GetInstructorExerciseDetail($userId: Int, $courseId: Int, $exerciseId: Int, $semester: Int) {
+  user(where: {id: {_eq: $userId}}) {
+    email
+    user_course_relations(where: {course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}}}) {
+      course {
+        language {
+          name
+        }
+        course_code
+        weeks(where: {topics: {exercise_topic_relations: {exercise_id: {_eq: $exerciseId}}}}) {
+          topics(where: {exercise_topic_relations: {exercise_id: {_eq: $exerciseId}}}) {
+            exercise_topic_relations(where: {exercise_id: {_eq: $exerciseId}}) {
+              topic {
+                name
+              }
+              exercise {
+                exercise_id: id
+                issues_aggregate {
+                  aggregate {
+                    count
+                  }
+                }
+                stage: status
+                exercise_name: name
+                exercise_number: question_no
+                difficulty
+                exercise_updated_at: updated_at
+                pass_submission_count: submissions_aggregate(where: {status: {_eq: "passed"}, exercise_id: {_eq: $exerciseId}}) {
+                  aggregate {
+                    count
+                  }
+                }
+                total_submission_count: submissions_aggregate(where: {exercise_id: {_eq: $exerciseId}}) {
+                  aggregate {
+                    count
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+query GetStudentAttemptedTopicList($userId: Int, $semester: Int) {
+  user_topic_relation(order_by: {last_attempt: asc}, where: {user_id: {_eq: $userId}, topic: {week: {course: {semester: {_eq: $semester}}}}}) {
+    topic {
+      name
+      id
+      week {
+        course {
+          course_code
+        }
+      }
+    }
+  }
+}
+
+query GetStudentLearnedTopicList($userId: Int, $semester: Int, $weekNo: Int) {
+  topic(where: {week: {course: {user_course_relations: {role: {_eq: "student"}, user_id: {_eq: $userId}}, semester: {_eq: $semester}}, week_no: {_lte: $weekNo}}}, order_by: {id: asc}) {
+    id
+    name
+    week {
+      course {
+        course_code
+      }
+    }
+  }
+}
+
+
+query GetInstructorCourseInformation($userId: Int, $courseId: Int, $semester: Int) {
+  user(where: {id: {_eq: $userId}}) {
+    user_course_relations(where: {user_id: {_eq: $userId}, course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}}, role: {_eq: "instructor"}}) {
+      course {
+        course_code
+        name
+        weeks(order_by: {week_no: asc}) {
+          week_no
+          topics {
+            id
+            name
+            draft_exercise_count: exercise_topic_relations_aggregate(where: {exercise: {status: {_neq: "published"}}, topic: {week: {course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}}}}}) {
+              aggregate {
+                count
+              }
+            }
+            published_exercise_count: exercise_topic_relations_aggregate(where: {exercise: {status: {_eq: "published"}}, topic: {week: {course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}}}}}) {
+              aggregate {
+                count
+              }
+            }
+            exercise_topic_relations(where: {topic: {week: {course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}}}}}) {
+              exercise {
+                passed_submission_count: submissions_aggregate(where: {status: {_eq: "passed"}}) {
+                  aggregate {
+                    count
+                  }
+                }
+                total_submission_count: submissions_aggregate {
+                  aggregate {
+                    count
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+query GetInstructorIssueList($userId: Int, $courseId: Int, $exerciseId: Int, $semester: Int) {
+  issue(where: {exercise_id: {_eq: $exerciseId}, exercise: {exercise_topic_relations: {topic: {week: {course: {id: {_eq: $courseId}, semester: {_eq: $semester}, user_course_relations: {user_id: {_eq: $userId}, role: {_eq: "instructor"}}}}}}}}) {
+    issue_id: id
+    user {
+      name
+    }
+    updated_at
+  }
+  course(where: {id: {_eq: $courseId}}) {
+    course_code
+  }
+}
+
+query GetStudentSubmissionDetail($userId: Int, $courseId: Int, $exerciseId: Int, $submissionId: Int, $semester: Int) {
+  user(where: {id: {_eq: $userId}}) {
+    email
+    user_course_relations(where: {course_id: {_eq: $courseId}, course: {weeks: {topics: {exercise_topic_relations: {exercise_id: {_eq: $exerciseId}, exercise: {submissions: {id: {_eq: $submissionId}}}}}}, semester: {_eq: $semester}}}) {
+      course {
+        course_code
+        weeks(where: {topics: {exercise_topic_relations: {exercise_id: {_eq: $exerciseId}, exercise: {submissions: {id: {_eq: $submissionId}}}}}}) {
+          topics(where: {exercise_topic_relations: {exercise_id: {_eq: $exerciseId}, exercise: {submissions: {id: {_eq: $submissionId}}}}}) {
+            exercise_topic_relations(where: {exercise_id: {_eq: $exerciseId}, exercise: {submissions: {id: {_eq: $submissionId}}}}) {
+              exercise {
+                submissions(where: {id: {_eq: $submissionId}}) {
+                  submission_time: updated_at
+                  solve_status: status
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+query GetInstructorCourseList($userId: Int, $semester: Int) {
+  course(where: {user_course_relations: {role: {_eq: "instructor"}, user_id: {_eq: $userId}}, semester: {_eq: $semester}}, order_by: {course_code: asc}) {
+    id
+    course_code
+    name
+  }
+}
+
+query GetCoursesReviewExerciseCount($userId: Int, $semester: Int) {
+  course(where: {user_course_relations: {role: {_eq: "instructor"}, user_id: {_eq: $userId}}, semester: {_eq: $semester}}, order_by: {course_code: asc}) {
+    weeks {
+      topics {
+        exercise_topic_relations_aggregate(where: {exercise: {exercise_status: {status: {_in: ["draft_round1", "draft_round2"]}}}}) {
+          aggregate {
+            count
+          }
+        }
+      }
+    }
+  }
+}
+
+query GetCoursesUnpublishedExerciseCount($userId: Int, $semester: Int) {
+  course(where: {user_course_relations: {role: {_eq: "instructor"}, user_id: {_eq: $userId}}, semester: {_eq: $semester}}, order_by: {course_code: asc}) {
+    weeks {
+      topics {
+        exercise_topic_relations_aggregate(where: {exercise: {exercise_status: {status: {_eq: "unpublished"}}}}) {
+          aggregate {
+            count
+          }
+        }
+      }
+    }
+  }
+}
+
+query GetCoursesIssueCount($userId: Int, $semester: Int) {
+  course(where: {user_course_relations: {role: {_eq: "instructor"}, user_id: {_eq: $userId}}, semester: {_eq: $semester}}, order_by: {course_code: asc}) {
+    weeks {
+      topics {
+        exercise_topic_relations {
+          exercise {
+            issues_aggregate {
+              aggregate {
+                count
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+mutation DeleteCourseTopic($topicId: Int) {
+  delete_user_topic_relation(where: {topic_id: {_eq: $topicId}}) {
+    affected_rows
+  }
+  delete_topic(where: {id: {_eq: $topicId}}) {
+    affected_rows
+  }
+}
+
+query GetCourseWeek($courseId: Int) {
+  week(where: {course_id: {_eq: $courseId}}, order_by: {week_no: asc}) {
+    week_no
+    id
+  }
+}
+
+mutation InsertCourseWeek($courseId: Int, $weekNo: Int) {
+  insert_week(objects: {week_no: $weekNo, course_id: $courseId}) {
+    returning {
+      id
+    }
+  }
+}
+
+mutation InsertCourseTopic($name: String, $weekId: Int, $order: Int) {
+  insert_topic(objects: {name: $name, order: $order, week_id: $weekId}) {
+    returning {
+      id
+    }
+  }
+}
+
+
+mutation UpdateCourseTopic($id: Int, $name: String, $weekId: Int, $order: Int) {
+  update_topic(where: {id: {_eq: $id}}, _set: {name: $name, week_id: $weekId, order: $order}) {
+    affected_rows
+  }
+}
+
+query GetCourseCode($courseId: Int) {
+  course(where: {id: {_eq: $courseId}}) {
+    course_code
+  }
+}
+
+mutation UpdateExerciseDetail($exerciseId: Int, $name: String, $difficulty: String, $status: String) {
+  update_exercise(where: {id: {_eq: $exerciseId}}, _set: {name: $name, difficulty: $difficulty, status: $status}) {
+    affected_rows
+  }
+}
+
+mutation DeleteExercise($exerciseId: Int) {
+  delete_issue(where: {exercise_id: {_eq: $exerciseId}}) {
+    returning {
+      id
+    }
+  }
+  delete_submission(where: {exercise_id: {_eq: $exerciseId}}) {
+    returning {
+      id
+      user {
+        email
+      }
+    }
+  }
+  delete_user_exercise_relation(where: {exercise_id: {_eq: $exerciseId}}) {
+    affected_rows
+  }
+  delete_exercise_topic_relation(where: {exercise_id: {_eq: $exerciseId}}) {
+    affected_rows
+  }
+  delete_test_case(where: {exercise_id: {_eq: $exerciseId}}) {
+    affected_rows
+  }
+  delete_exercise(where: {id: {_eq: $exerciseId}}) {
+    affected_rows
+  }
+}
+
+query GetDeleteExerciseId($topicId: Int) {
+  exercise(where: {exercise_topic_relations: {topic_id: {_eq: $topicId}}}) {
+    id
+  }
+}
+
+query GetInstructorCourseStudentList($courseId: Int) {
+  user(where: {user_course_relations: {course_id: {_eq: $courseId}, role: {_eq: "student"}}}, order_by: {name: asc}) {
+    id
+    email
+    name
+    user_major_relations {
+      major_name
+    }
+  }
+}
+query GetStudentRecommendedExerciseList($userId: Int, $semester: Int) {
+  user_exercise_relation(order_by: {updated_at: desc}, where: {user_id: {_eq: $userId}, exercise: {exercise_topic_relations: {topic: {week: {course: {semester: {_eq: $semester}}}}}, status: {_eq: "published"}}, solve_status: {status: {_eq: "attempted"}}}) {
+    exercise {
+      difficulty
+      id
+      name
+      exercise_topic_relations {
+        topic {
+          name
+          week {
+            course {
+              course_code
+              id
+            }
+          }
+        }
+      }
+    }
+    updated_at
+  }
+}
+
+
+
+query GetCourseCodeFromId($courseId: Int) {
+  course(where: {id: {_eq: $courseId}}) {
+    course_code
+  }
+}
+
+mutation PostStudentSubmissionResult($userId: Int, $exerciseId: Int, $submissionStatus: String) {
+  insert_submission_one(object: {user_id: $userId, exercise_id: $exerciseId, status: $submissionStatus}) {
+    submission_id: id
+  }
+}
+
+query GetStudentExerciseSolveStatus($userId: Int, $exerciseId: Int) {
+  user_exercise_relation(where: {user_id: {_eq: $userId}, exercise_id: {_eq: $exerciseId}}) {
+    status
+  }
+}
+
+mutation InsertStudentExerciseSolveStatus($userId: Int, $exerciseId: Int, $solveStatus: String) {
+  insert_user_exercise_relation_one(object: {user_id: $userId, exercise_id: $exerciseId, status: $solveStatus}) {
+    status
+  }
+}
+
+mutation UpdateStudentExerciseSolveStatus($userId: Int, $exerciseId: Int, $solveStatus: String) {
+  update_user_exercise_relation(_set: {status: $solveStatus}, where: {user_id: {_eq: $userId}, exercise_id: {_eq: $exerciseId}, status: {_neq: "solved"}}) {
+    affected_rows
+  }
+}
+
+mutation PostStudentExerciseIssue($userId: Int, $courseId: Int, $exerciseId: Int, $semester: Int, $issueTypeId: Int) {
+  insert_issue_one(object: {exercise_id: $exerciseId, user_id: $userId, issue_type_id: $issueTypeId}) {
+    issue_id: id
+    issue_type {
+      description
+    }
+    exercise {
+      exercise_topic_relations(where: {topic: {week: {course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}}}}}) {
+        topic {
+          week {
+            course {
+              course_code
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+query IssueVerification($issueId: Int) {
+  issue(where: {id: {_eq: $issueId}}) {
+    id
+  }
+}
+
+query ExerciseIssueVerification($exerciseId: Int, $issueId: Int) {
+  issue(where: {id: {_eq: $issueId}, exercise_id: {_eq: $exerciseId}}) {
+    id
+  }
+}
+
+mutation DeleteIssue($userId: Int, $courseId: Int, $exerciseId: Int, $issueId: Int, $semester: Int) {
+  delete_issue(where: {exercise_id: {_eq: $exerciseId}, id: {_eq: $issueId}, exercise: {exercise_topic_relations: {topic: {week: {course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}, user_course_relations: {user_id: {_eq: $userId}, role: {_eq: "instructor"}}}}}}}}) {
+    returning {
+      exercise {
+        exercise_topic_relations(where: {exercise_id: {_eq: $exerciseId}, topic: {week: {course_id: {_eq: $courseId}, course: {semester: {_eq: $semester}}}}}) {
+          topic {
+            week {
+              course {
+                course_code
+              }
+            }
+          }
+        }
+      }
+    }
+    affected_rows
+  }
+}
+
+query GetExerciseTestCaseId($exerciseId: Int) {
+  test_case(where: {exercise_id: {_eq: $exerciseId}}) {
+    id
+  }
+}
+
+mutation DeleteTestCase($id: Int) {
+  delete_test_case(where: {id: {_eq: $id}}) {
+    affected_rows
+  }
+}
+
+mutation InsertTestCase($exerciseId: Int, $visibility: String) {
+  insert_test_case(objects: {exercise_id: $exerciseId, visibility: $visibility}) {
+    returning {
+      id
+    }
+  }
+}
+
+mutation UpdateTestCase($id: Int, $visibility: String) {
+  update_test_case(where: {id: {_eq: $id}}, 
+    _set: {visibility: $visibility}) {
+    affected_rows
+  }
+}
+
+mutation DeleteExerciseSubmission($exerciseId: Int) {
+  delete_submission(where: {exercise_id: {_eq: $exerciseId}}) {
+    returning {
+      id
+      user {
+        email
+      }
+    }
+  }
+}
+
+query GetStudentCourseExerciseList($userId: Int!, $topicIdArr: [Int!]) {
+  exercises: exercise(where: {exercise_topic_relations: {topic_id: {_in: $topicIdArr}}, exercise_status: {status: {_eq: "published"}}}, order_by: {question_no: asc}) {
+    difficulty
+    id
+    question_no
+    title: name
+    issues(where: {user_id: {_eq: $userId}}) {
+      id
+    }
+    exercise_topic_relations {
+      topic {
+        name
+      }
+    }
+    user_exercise_relations(where: {user_id: {_eq: $userId}}) {
+      status
+    }
+  }
+}
+
+query GetInstructorCourseExerciseList($courseId: Int, $stageArr: [String!]) {
+  exercises: exercise(where: {exercise_topic_relations: {topic: {week: {course_id: {_eq: $courseId}}}}, exercise_status: {status: {_in: $stageArr}}}, order_by: {question_no: asc}) {
+    difficulty
+    id
+    question_no
+    title: name
+    exercise_topic_relations {
+      topic {
+        name
+      }
+    }
+    release_status: status
+    issues_aggregate {
+      aggregate {
+        count
+      }
+    }
+    submissions_aggregate(where: {status: {_eq: "passed"}}) {
+      aggregate {
+        passed_count: count
+      }
+    }
+  }
+}
+
+query GetInstructorCourseExerciseListSubmissionCount($courseId: Int, $stageArr: [String!]) {
+  exercises: exercise(where: {exercise_topic_relations: {topic: {week: {course_id: {_eq: $courseId}}}}, exercise_status: {status: {_in: $stageArr}}}, order_by: {question_no: asc}) {
+    submissions_aggregate {
+      aggregate {
+        count
+      }
+    }
+  }
+}
+
+query GetTargetTopicInfo($topicId: Int) {
+  topic(where: {id: {_eq: $topicId}}) {
+    order
+    name
+    week {
+      course_id
+      id
+    }
+  }
+}
+
+query GetAllowedTopicList($weekId: Int, $courseId: Int, $order: Int) {
+  topic(where: {_and: 
+    [{week: {course_id: {_eq: $courseId}}}, 
+      {
+        _or: [
+        	{week_id: {_lt: $weekId}},
+        	{
+      			week_id: {_eq: $weekId}, 
+      			order: {_lt: $order}
+    			}
+    		]}
+    ]}) 
+  {
+    name
+  }
+}
+
+mutation InsertExercise($name: String, $status: String, $questionNo: Int, $difficulty: String, $topicId: Int) {
+  insert_exercise_one(object: {name: $name, status: $status, question_no: $questionNo, difficulty: $difficulty, exercise_topic_relations: {data: {topic_id: $topicId}}}) {
+    id
+  }
+}
+
+query GetCurrentExerciseQueNo($courseId: Int) {
+  exercise_aggregate(where: {exercise_topic_relations: {topic: {week: {course_id: {_eq: $courseId}}}}}) {
+    aggregate {
+      max {
+        question_no
+      }
+    }
+  }
+}
+
+query GetExerciseTopicId($exerciseId: Int) {
+  exercise(where: {id: {_eq: $exerciseId}}) {
+    exercise_topic_relations {
+      topic_id
+    }
+  }
+}
+
+query GetStudentLastSubmission($userId: Int, $exerciseId: Int) {
+  submission(where: {exercise_id: {_eq: $exerciseId}, user_id: {_eq: $userId}}, order_by: {updated_at: desc}, limit: 1) {
+    id
+  }
+}

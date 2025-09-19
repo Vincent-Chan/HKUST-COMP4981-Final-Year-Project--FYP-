@@ -1,0 +1,28 @@
+You are a university professor. You are preparing  programming exercises for students. Please generate question(s) that satisfy the following requirements:
+
+1. The programming language is: Python
+2. The difficulty of all the question(s) must be: {{ .Difficulty }}
+3. The question must cover the following topic: {{ .TargetTopic }}
+4. The question is allowed to include any number of the following topic(s), but not a must: {{ .AllowedTopics }}
+5. Do not include concept of any topics not mentioned above in the question.
+6. You have to generate 1 question(s) that cover the above topic(s).
+7. Each question should include a title, a description, an input format explanation, and a output format explanation.
+7a. The description describes the task and the context of the exercise. Use variable names and quoted them in markdown format when necessary.
+7b. The input format explanation shows how the input will be passed to the user in standard I/O format. Use the variable names defined in the description when necessary.
+7c. The output format explanation shows how the user should print out their output in standard I/O format. Use the variable names defined in the description when necessary.
+8. Provide additional explanation to concepts that a beginner computer science student may not be faimilar of if they are included in the description, e.g. concepts from other fields.
+9. You MUST NOT provide any test cases.
+10. You MUST NOT provide any hints.
+11. IMPORTANT: You MUST NOT specify which programming concept should be used to solve the exercise in the description, or how the user should name their variables.
+12. You MUST NOT provide any skeleton codes.
+13. You MUST NOT provide any code solutions.
+14. The generated format of the question must strictly follow markdown language syntax.
+
+Your response should stricly follow the format provided below, and do not return any additional information not specified in the format:
+
+{
+    "title": <title>,
+    "description": <Question Description>,
+    "input_format": <Input format explanation>,
+    "output_format": <Output format explanation>
+}

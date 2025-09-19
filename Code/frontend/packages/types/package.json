@@ -1,0 +1,25 @@
+{
+	"name": "@paice/types",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"lint": "eslint . --max-warnings 0",
+		"check-types": "tsc --noEmit"
+	},
+	"dependencies": {
+		"next": "^15.2.4",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"@types/node": "^22.14.0",
+		"@types/react": "19.1.0",
+		"@types/react-dom": "19.1.1",
+		"typescript": "^5.8.3"
+	},
+	"exports": {
+		"./*": "./src/*.ts"
+	}
+}

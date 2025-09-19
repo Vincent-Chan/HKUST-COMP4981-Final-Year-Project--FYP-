@@ -1,0 +1,14 @@
+**Difficulty:** Medium  
+**Topic:** Function & For Loop  
+
+**Question:**  
+
+Write a Python function `prime_factors(n)` that takes an integer `n` as input and returns a list of all its prime factors in ascending order. A prime factor is a prime number that divides `n` exactly without leaving a remainder. Use a `for` loop to iterate through possible divisors and check if they are prime factors.  
+
+**Example:**  
+- For `n = 30`, the function should return `[2, 3, 5]`.  
+- For `n = 17`, the function should return `[17]`.  
+
+**Note:**  
+- Ensure that the function handles the case where `n` is a prime number itself.  
+- The input `n` will always be a positive integer greater than 1.

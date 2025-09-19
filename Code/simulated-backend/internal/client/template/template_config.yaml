@@ -1,0 +1,26 @@
+_settings:
+  lang: python:3.10
+  use_template: FILENAMES
+  template:
+    - main.py
+  use_skeleton: false
+  use_provided: false
+  early_return_on_throw: false
+  stage_wait_duration_secs: 10
+  cpus: 2
+  mem_gb: 2
+  
+fileStructureValidation:
+  ignore_in_submission: [ ]
+
+stdioTest:
+  testCases:
+    {{range $index, $testCase := .}}
+    - file: main.py
+      id: {{$testCase.Id}}
+      stdin: |-
+        {{indentInputOutput $testCase.Input}}
+      expected: |-
+        {{indentInputOutput $testCase.Output}}
+      visibility: {{if isTestCaseVisible $testCase.Visibility}}ALWAYS_VISIBLE{{else}}ALWAYS_HIDDEN{{end}}
+    {{end}}

@@ -1,0 +1,625 @@
+{
+  "version": 3,
+  "sources": [
+    {
+      "name": "default",
+      "kind": "postgres",
+      "tables": [
+        {
+          "table": {
+            "name": "course",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "language",
+              "using": {
+                "foreign_key_constraint_on": "language_id"
+              }
+            }
+          ],
+          "array_relationships": [
+            {
+              "name": "user_course_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "course_id",
+                  "table": {
+                    "name": "user_course_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "weeks",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "course_id",
+                  "table": {
+                    "name": "week",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "exercise",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "exercise_status",
+              "using": {
+                "foreign_key_constraint_on": "status"
+              }
+            }
+          ],
+          "array_relationships": [
+            {
+              "name": "exercise_topic_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "exercise_id",
+                  "table": {
+                    "name": "exercise_topic_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "issues",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "exercise_id",
+                  "table": {
+                    "name": "issue",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "submissions",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "exercise_id",
+                  "table": {
+                    "name": "submission",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "test_cases",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "exercise_id",
+                  "table": {
+                    "name": "test_case",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "user_exercise_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "exercise_id",
+                  "table": {
+                    "name": "user_exercise_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "exercise_difficulty",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "exercise_status",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": [
+            {
+              "name": "exercises",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "status",
+                  "table": {
+                    "name": "exercise",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "exercise_topic_relation",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "exercise",
+              "using": {
+                "foreign_key_constraint_on": "exercise_id"
+              }
+            },
+            {
+              "name": "topic",
+              "using": {
+                "foreign_key_constraint_on": "topic_id"
+              }
+            }
+          ],
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "issue",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "exercise",
+              "using": {
+                "foreign_key_constraint_on": "exercise_id"
+              }
+            },
+            {
+              "name": "issue_type",
+              "using": {
+                "foreign_key_constraint_on": "issue_type_id"
+              }
+            },
+            {
+              "name": "user",
+              "using": {
+                "foreign_key_constraint_on": "user_id"
+              }
+            }
+          ],
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "issue_type",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": [
+            {
+              "name": "issues",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "issue_type_id",
+                  "table": {
+                    "name": "issue",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "language",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": [
+            {
+              "name": "courses",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "language_id",
+                  "table": {
+                    "name": "course",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "major",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": [
+            {
+              "name": "user_major_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "major_name",
+                  "table": {
+                    "name": "user_major_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "role",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": [
+            {
+              "name": "user_course_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "role",
+                  "table": {
+                    "name": "user_course_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "solve_status",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": [
+            {
+              "name": "user_exercise_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "status",
+                  "table": {
+                    "name": "user_exercise_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "submission",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "exercise",
+              "using": {
+                "foreign_key_constraint_on": "exercise_id"
+              }
+            },
+            {
+              "name": "user",
+              "using": {
+                "foreign_key_constraint_on": "user_id"
+              }
+            }
+          ],
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "submission_status",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "test_case",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "exercise",
+              "using": {
+                "foreign_key_constraint_on": "exercise_id"
+              }
+            },
+            {
+              "name": "visibilityByVisibility",
+              "using": {
+                "foreign_key_constraint_on": "visibility"
+              }
+            }
+          ],
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "topic",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "week",
+              "using": {
+                "foreign_key_constraint_on": "week_id"
+              }
+            }
+          ],
+          "array_relationships": [
+            {
+              "name": "exercise_topic_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "topic_id",
+                  "table": {
+                    "name": "exercise_topic_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "user_topic_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "topic_id",
+                  "table": {
+                    "name": "user_topic_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "user",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": [
+            {
+              "name": "issues",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "user_id",
+                  "table": {
+                    "name": "issue",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "submissions",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "user_id",
+                  "table": {
+                    "name": "submission",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "user_course_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "user_id",
+                  "table": {
+                    "name": "user_course_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "user_exercise_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "user_id",
+                  "table": {
+                    "name": "user_exercise_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "user_major_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "user_id",
+                  "table": {
+                    "name": "user_major_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            },
+            {
+              "name": "user_topic_relations",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "user_id",
+                  "table": {
+                    "name": "user_topic_relation",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "user_course_relation",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "course",
+              "using": {
+                "foreign_key_constraint_on": "course_id"
+              }
+            },
+            {
+              "name": "roleByRole",
+              "using": {
+                "foreign_key_constraint_on": "role"
+              }
+            },
+            {
+              "name": "user",
+              "using": {
+                "foreign_key_constraint_on": "user_id"
+              }
+            }
+          ],
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "user_exercise_relation",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "exercise",
+              "using": {
+                "foreign_key_constraint_on": "exercise_id"
+              }
+            },
+            {
+              "name": "solve_status",
+              "using": {
+                "foreign_key_constraint_on": "status"
+              }
+            },
+            {
+              "name": "user",
+              "using": {
+                "foreign_key_constraint_on": "user_id"
+              }
+            }
+          ],
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "user_major_relation",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "major",
+              "using": {
+                "foreign_key_constraint_on": "major_name"
+              }
+            },
+            {
+              "name": "user",
+              "using": {
+                "foreign_key_constraint_on": "user_id"
+              }
+            }
+          ],
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "user_topic_relation",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "topic",
+              "using": {
+                "foreign_key_constraint_on": "topic_id"
+              }
+            },
+            {
+              "name": "user",
+              "using": {
+                "foreign_key_constraint_on": "user_id"
+              }
+            }
+          ],
+          "array_relationships": null
+        },
+        {
+          "table": {
+            "name": "visibility",
+            "schema": "public"
+          },
+          "object_relationships": null,
+          "array_relationships": [
+            {
+              "name": "test_cases",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "visibility",
+                  "table": {
+                    "name": "test_case",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "table": {
+            "name": "week",
+            "schema": "public"
+          },
+          "object_relationships": [
+            {
+              "name": "course",
+              "using": {
+                "foreign_key_constraint_on": "course_id"
+              }
+            }
+          ],
+          "array_relationships": [
+            {
+              "name": "topics",
+              "using": {
+                "foreign_key_constraint_on": {
+                  "column": "week_id",
+                  "table": {
+                    "name": "topic",
+                    "schema": "public"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

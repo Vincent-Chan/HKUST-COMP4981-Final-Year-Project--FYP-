@@ -1,0 +1,11 @@
+# For full documentation see:
+# https://github.com/Khan/genqlient/blob/main/docs/genqlient.yaml
+schema: schema.graphql
+operations:
+- genqlient.graphql
+generated: generated.go
+optional: pointer
+use_struct_references: true
+bindings:
+  timestamptz:
+    type: "time.Time"
